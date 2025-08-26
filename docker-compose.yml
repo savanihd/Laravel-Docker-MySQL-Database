@@ -49,15 +49,16 @@ services:
       - web
   
   db:
-    image: postgres:15
+    image: mysql:8.0
     environment:
-      POSTGRES_DB: laravel
-      POSTGRES_USER: laravel
-      POSTGRES_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: secret
     ports:
-      - "5433:5432"
+      - "3307:3306"
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      - dbdata:/var/lib/mysql
 
 volumes:
   dbdata:

@@ -5,8 +5,7 @@ WORKDIR /var/www/html
 RUN apt-get update && apt-get install -y \
     libzip-dev \
     unzip \
-    libpq-dev \
-    && docker-php-ext-install zip pdo pdo_pgsql
+    && docker-php-ext-install zip pdo_mysql
 
 COPY . /var/www/html
 
